@@ -1,0 +1,103 @@
+---
+title: "Estadísticas policiales de Costa Rica 2025"
+author: "Nayelis Alvarez"
+format: html
+lang: es
+toc: true
+---
+
+```{r}
+#| label: cargar-paquetes
+#| warning: false
+#| message: false
+
+library(tidyverse)
+library(knitr)
+```
+
+```{r}
+#| label: cargar_datos
+#| echo: true
+
+estadisticas <- read.csv("estadisticaspoliciales2025.csv")
+
+```
+
+
+# Introducción
+
+Este documento muestra estadísticas policiales de Costa Rica para el año 2025.
+
+# Exploración inicial de datos
+
+
+## Estructura de los datos
+```{r}
+#| label: mostrar-estructura-datos
+#| code-fold: false
+
+estadisticas |> glimpse()
+```
+
+## Muestra de los datos
+```{r}
+#| label: mostrar-muestra-datos
+#| code-fold: true
+estadisticas |>
+  slice_head(n = 5) |>
+  kable()
+```
+
+# Análisis de los datos
+
+## Conteo de los tipos de delitos
+```{r}
+#| label: mostrar-conteo-delitos
+#| code-fold: true
+# estadisticas |>
+#  group_by(Delito) |>
+#  summarize(n = n()) |>
+#  arrange(desc(n)) |>
+#  kable()
+
+estadisticas |>
+  count(Delito, SubDelito) |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+## Cantidad de delitos por provincia
+```{r}
+#| label: mostrar-delitos_provincia
+#| code-fold: true
+estadisticas|>
+  count(Provincia) |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+
+## Cantidad de delitos (homicidio)
+```{r}
+#| label: mostrar-cantidad-delitos
+#| code-fold: true
+estadisticas |>
+  filter(Delito == "HOMICIDIO")  |>
+  count(Delito, SubDelito) |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+## Cantidad de homicidios por por provincia, canton y distrito
+```{r}
+#| label: mostrar-homcidios_provincia-canton-distrito
+#| code-fold: true
+estadisticas |>
+  filter(Delito == "HOMICIDIO")  |>
+  count(Provincia, Canton, Distrito) |>
+  slice_head(n = 20)  |>
+  arrange(desc(n)) |>
+  kable()
+```
+
+
